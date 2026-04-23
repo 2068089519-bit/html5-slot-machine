@@ -1,28 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <title>HTML 5 Slot Machine</title>
+    <meta charset="UTF-8" />
+    <title>老虎机游戏</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/bootstrap@5.2.3/dist/css/bootstrap-reboot.min.css"
     />
   </head>
   <body>
+    <div class="warning-banner">
+      <span class="warning-icon">⚠️</span>
+      <span class="warning-text">未成年人禁止使用</span>
+    </div>
     <div id="slot">
-      <div id="jackpot">Jackpot: <span id="jp">5.555.555</span></div>
-      <div id="reels">
-        <div class="reel"></div>
-        <div class="reel"></div>
-        <div class="reel"></div>
-        <div class="reel"></div>
-        <div class="reel"></div>
+      <div class="slot-header">
+        <h1 class="slot-title">幸运老虎机</h1>
+        <div class="mode-display">
+          <span id="mode-label">当前模式：</span>
+          <span id="mode-value">中等 (5×5)</span>
+        </div>
+      </div>
+      <div class="slot-frame">
+        <div id="reels">
+          <div class="reel"></div>
+          <div class="reel"></div>
+          <div class="reel"></div>
+          <div class="reel"></div>
+          <div class="reel"></div>
+        </div>
+        <div class="payline-overlay"></div>
       </div>
       <div id="controls">
-        <button type="button" id="spin">SPIN</button>
-        <label>
-          <input type="checkbox" name="autoplay" id="autoplay" />
-          Autoplay
-        </label>
+        <div class="mode-selector">
+          <button type="button" class="mode-btn" id="mode-easy">
+            简单 3×3
+          </button>
+          <button type="button" class="mode-btn active" id="mode-medium">
+            中等 5×5
+          </button>
+          <button type="button" class="mode-btn" id="mode-hard">
+            困难 7×7
+          </button>
+        </div>
+        <div class="spin-controls">
+          <button type="button" id="spin">开始游戏</button>
+          <label>
+            <input type="checkbox" name="autoplay" id="autoplay" />
+            自动旋转
+          </label>
+        </div>
       </div>
     </div>
   </body>
