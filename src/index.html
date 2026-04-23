@@ -33,15 +33,12 @@
       </div>
       <div id="controls">
         <div class="mode-selector">
-          <button type="button" class="mode-btn" id="mode-easy">
-            简单 3×3
-          </button>
-          <button type="button" class="mode-btn active" id="mode-medium">
-            中等 5×5
-          </button>
-          <button type="button" class="mode-btn" id="mode-hard">
-            困难 7×7
-          </button>
+          <label for="mode-select" class="mode-select-label">模式选择：</label>
+          <select id="mode-select" class="mode-select">
+            <option value="easy">简单 (3×3)</option>
+            <option value="medium" selected>中等 (5×5)</option>
+            <option value="hard">困难 (7×7)</option>
+          </select>
         </div>
         <div class="spin-controls">
           <button type="button" id="spin">开始游戏</button>

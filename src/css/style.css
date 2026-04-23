@@ -239,14 +239,20 @@ body {
 
 .mode-selector {
   display: flex;
+  align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
   justify-content: center;
 }
 
-.mode-btn {
+.mode-select-label {
+  color: #ddd;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mode-select {
   background: linear-gradient(180deg, #5a5a7a 0%, #4a4a6a 100%);
-  color: #ccc;
+  color: #fff;
   border: 2px solid #6a6a8a;
   padding: 10px 20px;
   font-size: 14px;
@@ -254,27 +260,38 @@ body {
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #fff 50%),
+    linear-gradient(135deg, #fff 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) 50%,
+    calc(100% - 10px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
 }
 
-.mode-btn:hover:not(:disabled) {
+.mode-select:hover:not(:disabled) {
   background: linear-gradient(180deg, #6a6a8a 0%, #5a5a7a 100%);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.mode-btn.active {
-  background: linear-gradient(180deg, #ffd700 0%, #ffaa00 100%);
-  color: #1a1a2e;
   border-color: #ffd700;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+  background-image: linear-gradient(45deg, transparent 50%, #ffd700 50%),
+    linear-gradient(135deg, #ffd700 50%, transparent 50%);
 }
 
-.mode-btn:disabled {
+.mode-select:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.mode-select option {
+  background: #4a4a6a;
+  color: #fff;
+  padding: 10px;
 }
 
 .spin-controls {
@@ -380,9 +397,13 @@ input[type="checkbox"]:checked::after {
     font-size: 16px;
   }
 
-  .mode-btn {
+  .mode-select {
     padding: 8px 15px;
     font-size: 12px;
+  }
+
+  .mode-select-label {
+    font-size: 14px;
   }
 
   .warning-text {
