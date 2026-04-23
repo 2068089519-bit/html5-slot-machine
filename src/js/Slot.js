@@ -23,17 +23,10 @@ export default class Slot {
 
     this.autoPlayCheckbox = document.getElementById("autoplay");
 
-    this.modeButtons = {
-      easy: document.getElementById("mode-easy"),
-      medium: document.getElementById("mode-medium"),
-      hard: document.getElementById("mode-hard"),
-    };
-
-    this.modeButtons.easy.addEventListener("click", () => this.setMode("easy"));
-    this.modeButtons.medium.addEventListener("click", () =>
-      this.setMode("medium"),
+    this.modeSelect = document.getElementById("mode-select");
+    this.modeSelect.addEventListener("change", () =>
+      this.setMode(this.modeSelect.value),
     );
-    this.modeButtons.hard.addEventListener("click", () => this.setMode("hard"));
 
     if (config.inverted) {
       this.container.classList.add("inverted");
@@ -103,13 +96,7 @@ export default class Slot {
   }
 
   updateModeUI() {
-    Object.keys(this.modeButtons).forEach((key) => {
-      this.modeButtons[key].classList.toggle(
-        "active",
-        key === this.currentMode,
-      );
-    });
-
+    this.modeSelect.value = this.currentMode;
     this.modeValue.textContent = this.modeConfig.label;
   }
 
@@ -131,20 +118,14 @@ export default class Slot {
 
   onSpinStart(symbols) {
     this.spinButton.disabled = true;
-
-    Object.values(this.modeButtons).forEach((btn) => {
-      btn.disabled = true;
-    });
+    this.modeSelect.disabled = true;
 
     this.config.onSpinStart?.(symbols);
   }
 
   onSpinEnd(symbols) {
     this.spinButton.disabled = false;
-
-    Object.values(this.modeButtons).forEach((btn) => {
-      btn.disabled = false;
-    });
+    this.modeSelect.disabled = false;
 
     this.config.onSpinEnd?.(symbols);
 
